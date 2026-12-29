@@ -1,0 +1,47 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/20dec23.pdf">Ödev · 20dec23.pdf</a>
+  <h1>Kayıt öncesi sorguda async ve await</h1>
+  <p class="lead">Müşteri sorgusu başarısız olursa kod neden yine de kayıt açmayı deneyebilir?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="async-await-1" data-min="3">
+  <h2>Sonucu bekle</h2>
+  <div class="box box--intuition"><p>Asenkron fonksiyon (async function) bir Promise döndürür. await, beklenen sonuç hazır olana kadar bu fonksiyonun devamını erteler. Tarayıcı bu sırada başka olayları işleyebilir.</p></div>
+</section>
+<section class="lsec" id="async-await-2" data-min="3">
+  <h2>İki yolu ayır</h2>
+  <div class="box box--rule"><p>Sorgu müşteri döndürürse kayıt durur. Sözleşmede null bulunamadı anlamına geliyorsa yalnızca açıkça null geldiğinde oluşturma adımına geç. Bu durumda toplam istek sayısı $1+1=2$ olur.</p></div>
+  <div class="quiz" id="async-await-q1">
+    <p class="quiz__q">await tarayıcıdaki tüm tıklamaları durdurur mu?</p>
+    <button class="quiz__opt">Evet<span class="why">Bekleyen Promise ana iş parçacığını kilitlemez.</span></button>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Yalnızca ilgili fonksiyonun devamı bekler.</span></button>
+  </div>
+</section>
+<section class="lsec" id="async-await-3" data-min="3">
+  <h2>Hata dalını izle</h2>
+  <div class="box box--example"><p>Ödevde sorgunun catch işleyicisi mesajı ayarlayıp değer döndürmeden biter. Böylece zincir undefined ile başarıyla tamamlanır. if (existingCustomer) yanlış olur ve else dalı çalışır.</p></div>
+  <div id="async-await-steps" style="color:var(--fg)"></div>
+</section>
+<section class="lsec" id="async-await-4" data-min="3">
+  <h2>Erken dön</h2>
+  <div class="box box--trap"><p>Sorguyu try içinde bekle. catch içinde hata mesajını gösterip return ile çık. Başarı yolunda sonucu null ile karşılaştır. Kayıt isteğindeki 409 çakışmasını ayrıca ele al.</p></div>
+  <div class="quiz" id="async-await-q2">
+    <p class="quiz__q">catch içinde değer döndürmeden normal çıkılırsa zincir ne üretir?</p>
+    <button class="quiz__opt" data-correct>undefined<span class="why">İşleyicinin örtük dönüş değeridir.</span></button>
+    <button class="quiz__opt">Aynı hatayı fırlatır<span class="why">Hatanın yayılması için yeniden fırlatmak gerekir.</span></button>
+  </div>
+</section>
+</article>
+<script>
+(() => {
+  const frames = [null, { id: 1 }, undefined].map(result => ({
+    caption: result === undefined ? "Hata yakalandı. Mesaj gösterildi ama işlem sürüyor." :
+      result === null ? "Kayıt bulunamadı." : "Müşteri bulundu.",
+    text: "Sonuç: " + JSON.stringify(result) + " → " + (result ? "Dur" : "Oluşturmayı dene")
+  }));
+  Lab.stepper(document.getElementById("async-await-steps"), {
+    title: "Ödevdeki if koşulu · üç bağımsız sonuç", frames,
+    render(frame, index, stage) { stage.textContent = frame.text; }
+  });
+})();
+</script>

@@ -1,0 +1,33 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/20dec23.pdf">Ödev · 20dec23.pdf</a>
+  <h1>Müşteri formunda doğrulama</h1>
+  <p class="lead">E-posta alanı dolu olduğu hâlde form neden gönderilmeyebilir?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="form-1" data-min="3">
+  <h2>Kontrolleri bul</h2>
+  <div class="box box--intuition"><p>Tepkisel formda (reactive form) FormBuilder.group alanları bir grupta toplar. Ödevde passportNo boş kalabilirken notes alanı zorunludur. Alanın adına bakarak karar verme.</p></div>
+</section>
+<section class="lsec" id="form-2" data-min="3">
+  <h2>İki koşulu birleştir</h2>
+  <div class="box box--rule"><p>E-posta için required boşluğu, email biçimi denetler. Geçerlilik $R \\land E$ koşuluna bağlıdır. Boş değer required kontrolünde, yalnızca abc yazısı biçim kontrolünde takılır.</p></div>
+  <div class="quiz" id="form-q1">
+    <p class="quiz__q">Ödevde notes boşsa diğer alanların geçerli olması yeterli mi?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">notes için required var.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Grup tek bir geçersiz alanla da geçersiz olur.</span></button>
+  </div>
+</section>
+<section class="lsec" id="form-3" data-min="3">
+  <h2>Gönderimi izle</h2>
+  <div class="box box--example"><p>Diğer zorunlu alanları doldur. E-postaya abc yazıp onSubmit çağır. customerForm.valid yanlış olduğu için sorguya geçilmez. ada@example.org ile tekrar denediğinde biçim engeli kalkar.</p></div>
+</section>
+<section class="lsec" id="form-4" data-min="3">
+  <h2>Sınırı tanı</h2>
+  <div class="box box--trap"><p>Biçim doğrulayıcısı adresin varlığını doğrulamaz. Aynı e-postayla müşteri bulunup bulunmadığını öğrenmek ayrı bir servis işlemidir.</p></div>
+  <div class="quiz" id="form-q2">
+    <p class="quiz__q">Geçerli e-posta biçimi adresin sahibini kanıtlar mı?</p>
+    <button class="quiz__opt">Evet<span class="why">Sahiplik ayrı bir doğrulama gerektirir.</span></button>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Biçim denetimi sahipliği sınamaz.</span></button>
+  </div>
+</section>
+</article>

@@ -1,0 +1,315 @@
+{
+  "version": 2,
+  "sources": {
+    "27nov23": "Rezervasyon listesi",
+    "29nov23": "Not bileşeni",
+    "20dec23": "Müşteri formu ve servisi"
+  },
+  "groups": [
+    {
+      "id": "alistirma",
+      "title": "Alıştırmalar",
+      "exam": "practice",
+      "note": "Ödevler ve final konu listesi temel alınarak hazırlandı. Çıkmış soru içermez."
+    }
+  ],
+  "topics": [
+    {
+      "id": "katmanlar",
+      "title": "Müşteri kaydında katmanlar",
+      "lesson": "katmanlar"
+    },
+    {
+      "id": "mvc",
+      "title": "Rezervasyon ekranını MVC ile okumak",
+      "lesson": "mvc"
+    },
+    {
+      "id": "bagimlilik",
+      "title": "Servisi bileşene kim verir?",
+      "lesson": "bagimlilik"
+    },
+    {
+      "id": "bilesen",
+      "title": "Angular bileşeninde not durumu",
+      "lesson": "bilesen"
+    },
+    {
+      "id": "form",
+      "title": "Müşteri formunda doğrulama",
+      "lesson": "form"
+    },
+    {
+      "id": "async-await",
+      "title": "Kayıt öncesi sorguda async ve await",
+      "lesson": "async-await"
+    }
+  ],
+  "papers": [],
+  "questions": [
+    {
+      "id": "katmanlar-1",
+      "type": "mcq",
+      "topics": [
+        "katmanlar"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "SQL sorgusunun ayrıntılarını hangi katmanda toplarsın?",
+      "options": [
+        "Veri erişimi",
+        "Sunum",
+        "Şablon"
+      ],
+      "answer": 0,
+      "why": "Depolama biçimini bilen katman sorguyu kapsüller.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    },
+    {
+      "id": "katmanlar-2",
+      "type": "mcq",
+      "topics": [
+        "katmanlar"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Aynı anahtarla eşzamanlı iki yazmayı hangi önlem kesin olarak sınırlar?",
+      "options": [
+        "Ön sorgu",
+        "Benzersizlik kısıtı",
+        "Düğmeyi gizlemek"
+      ],
+      "answer": 1,
+      "why": "Kısıt yazma anında tüm istemciler için uygulanır.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    },
+    {
+      "id": "mvc-1",
+      "type": "mcq",
+      "topics": [
+        "mvc"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Rezervasyon tarihleri arasındaki geçerlilik kuralı hangi MVC rolüne aittir?",
+      "options": [
+        "Görünüm",
+        "CSS",
+        "Model"
+      ],
+      "answer": 2,
+      "why": "Alan kuralı farklı ekranlarda da geçerli kalır.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "27nov23"
+      ]
+    },
+    {
+      "id": "mvc-2",
+      "type": "mcq",
+      "topics": [
+        "mvc"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Satırların sırasını koruyup sütun başlığını çevirmek için hangi parçayı düzenlersin?",
+      "options": [
+        "HTML şablonu",
+        "HTTP servisi",
+        "Veritabanı anahtarı"
+      ],
+      "answer": 0,
+      "why": "Başlık görünümün sunduğu metindir.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "27nov23"
+      ]
+    },
+    {
+      "id": "bagimlilik-1",
+      "type": "mcq",
+      "topics": [
+        "bagimlilik"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Angular hangi eşlemeyle test nesnesini seçer?",
+      "options": [
+        "Şablon seçicisi",
+        "Sağlayıcı kaydı",
+        "CSS sınıfı"
+      ],
+      "answer": 1,
+      "why": "Sağlayıcı, anahtarı istenen nesneyle eşler.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "27nov23"
+      ]
+    },
+    {
+      "id": "bagimlilik-2",
+      "type": "mcq",
+      "topics": [
+        "bagimlilik"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Bileşen içinde doğrudan new ile servis oluşturmak neyi zorlaştırır?",
+      "options": [
+        "Metin biçimlendirmeyi",
+        "Dizi uzunluğu ölçmeyi",
+        "Testte servis değiştirmeyi"
+      ],
+      "answer": 2,
+      "why": "Doğrudan oluşturma enjektördeki test kaydını atlar.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "27nov23"
+      ]
+    },
+    {
+      "id": "bilesen-1",
+      "type": "mcq",
+      "topics": [
+        "bilesen"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Hangi ifade düğme olayını metoda bağlar?",
+      "options": [
+        "(click)=\"addNote()\"",
+        "{{isNoted}}",
+        "[ngClass]=\"classes\""
+      ],
+      "answer": 0,
+      "why": "Parantez olay dinleyicisini belirtir.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "29nov23"
+      ]
+    },
+    {
+      "id": "bilesen-2",
+      "type": "mcq",
+      "topics": [
+        "bilesen"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "İki ayrı NoteComponent örneğinden yalnızca ilkine basılırsa başlangıçta false olan ikincisi ne olur?",
+      "options": [
+        "true olur",
+        "false kalır",
+        "Silinir"
+      ],
+      "answer": 1,
+      "why": "Alan her bileşen örneğinde ayrı tutulur.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "29nov23"
+      ]
+    },
+    {
+      "id": "form-1",
+      "type": "mcq",
+      "topics": [
+        "form"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Ödevde hangi alan zorunlu tutulmamış?",
+      "options": [
+        "tcNo",
+        "city",
+        "passportNo"
+      ],
+      "answer": 2,
+      "why": "passportNo tanımında required bulunmuyor.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    },
+    {
+      "id": "form-2",
+      "type": "mcq",
+      "topics": [
+        "form"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Boş bırakılabilen ama doluyken e-posta biçimi gerektiren alana hangi kural yeter?",
+      "options": [
+        "Validators.email",
+        "Validators.required",
+        "Validators.minLength(1)"
+      ],
+      "answer": 0,
+      "why": "email boş değeri kabul eder ve dolu değerin biçimini sınar.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    },
+    {
+      "id": "async-await-1",
+      "type": "mcq",
+      "topics": [
+        "async-await"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Sorgu reddedildiğinde oluşturmayı hangi işlem engeller?",
+      "options": [
+        "Yalnızca mesaj atamak",
+        "Dış fonksiyonun catch bloğunda return",
+        "Hatayı konsola yazmak"
+      ],
+      "answer": 1,
+      "why": "Erken dönüş sonraki kayıt satırına ulaşılmasını önler.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    },
+    {
+      "id": "async-await-2",
+      "type": "mcq",
+      "topics": [
+        "async-await"
+      ],
+      "group": "alistirma",
+      "exam": "practice",
+      "lang": "tr",
+      "stem": "Müşteri bulunduğunda oluşturma atlanırsa kaç HTTP isteği yapılır? (Tek sorgu, tekrar yok.)",
+      "options": [
+        "2",
+        "0",
+        "1"
+      ],
+      "answer": 2,
+      "why": "Yalnızca arama isteği gönderilir.",
+      "ref": "Alıştırma · CSE 438 ödevleri",
+      "sources": [
+        "20dec23"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/20dec23.pdf">Ödev · 20dec23.pdf</a>
+  <h1>Müşteri kaydında katmanlar</h1>
+  <p class="lead">Bir form gönderildiğinde e-posta biçimini kim kontrol eder, aynı müşterinin iki kez yazılmasını kim önler?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="katmanlar-1" data-min="3">
+  <h2>Sınırları çiz</h2>
+  <div class="box box--intuition"><p>Formu dolduran kişi hemen geri bildirim ister. Sunucu ise tarayıcıdaki formu hiç görmeden gelen bir isteği de değerlendirmelidir. Bu yüzden aynı alan iki farklı yerde kontrol edilebilir.</p></div>
+</section>
+<section class="lsec" id="katmanlar-2" data-min="3">
+  <h2>Katmanları say</h2>
+  <div class="box box--rule"><p>Mantıksal katman (layer) bir sorumluluğu, dağıtım katmanı (tier) ayrı çalışma ortamını anlatır. Arayüz, iş kuralları ve veri erişimi aynı süreçteyse $3$ mantıksal katman için tek süreç yeterlidir.</p></div>
+  <div class="quiz" id="katmanlar-q1">
+    <p class="quiz__q">Üç sınıf üç ayrı sunucuyu kanıtlar mı?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Sınıflar tek süreçte çalışabilir.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Sınıf sayısı dağıtım bilgisini vermez.</span></button>
+  </div>
+</section>
+<section class="lsec" id="katmanlar-3" data-min="3">
+  <h2>İsteğin izini sür</h2>
+  <div class="box box--example"><p>Ödevde onSubmit, CustomerService üzerinden bir sorgu başlatır. Örnek bir sunucuda iş katmanı müşteriyi tanımlayan anahtarı seçer, veri erişim katmanı sorguyu yürütür. PDF yalnızca istemci tarafını gösterir.</p></div>
+</section>
+<section class="lsec" id="katmanlar-4" data-min="3">
+  <h2>İki sekmeyi yarıştır</h2>
+  <div class="box box--trap"><p>İki sekme de kayıt bulamadan sorguyu bitirebilir. İkisi de yazmak istediğinde aynı anahtar için veritabanındaki benzersizlik kısıtı (unique constraint) ikinci kaydı engeller.</p></div>
+  <div class="quiz" id="katmanlar-q2">
+    <p class="quiz__q">Formu atlayan istek için sunucu kontrolü gerekir mi?</p>
+    <button class="quiz__opt">Hayır<span class="why">Arayüz sunucuya gelen tüm istekleri yönetmez.</span></button>
+    <button class="quiz__opt" data-correct>Evet<span class="why">İstemci kontrolü bu istekte çalışmaz.</span></button>
+  </div>
+</section>
+</article>

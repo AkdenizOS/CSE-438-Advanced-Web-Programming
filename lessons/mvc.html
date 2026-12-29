@@ -1,0 +1,33 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/27nov23.pdf">Ödev · 27nov23.pdf</a>
+  <h1>Rezervasyon ekranını MVC ile okumak</h1>
+  <p class="lead">Listeye bir satır geldiğinde adı kim saklar, kim gösterir, Save tıklamasını kim işler?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="mvc-1" data-min="3">
+  <h2>Üç rolü bul</h2>
+  <div class="box box--intuition"><p>Model (model) veriyi ve alan kurallarını taşır. Görünüm (view) bunları sunar. Denetleyici (controller) kullanıcı girdisini yorumlayıp işlemi yönlendirir.</p></div>
+</section>
+<section class="lsec" id="mvc-2" data-min="3">
+  <h2>Şablondan geriye git</h2>
+  <div class="box box--rule"><p>Şablonda e.customer.firstName ifadesini bul. Burada e bir rezervasyondur. Adın değeri modelden gelir, hangi sütunda görüneceğini HTML belirler.</p></div>
+  <div class="quiz" id="mvc-q1">
+    <p class="quiz__q">Adın kalın yazılması hangi role aittir?</p>
+    <button class="quiz__opt">Model<span class="why">Adın değeri biçimden bağımsızdır.</span></button>
+    <button class="quiz__opt" data-correct>Görünüm<span class="why">Yazı biçimi sunum kararıdır.</span></button>
+  </div>
+</section>
+<section class="lsec" id="mvc-3" data-min="3">
+  <h2>Tıklamayı izle</h2>
+  <div class="box box--example"><p>Save, addNote() metodunu çağırır. Metot noteInput değerini note alanına kopyalar. Şablon isNoteExist değerine göre notu gösterir. Bu örnekte bileşen denetleyici rolünün bir kısmını üstlenir.</p></div>
+</section>
+<section class="lsec" id="mvc-4" data-min="3">
+  <h2>Rol ile sınıfı ayır</h2>
+  <div class="box box--trap"><p>Angular bileşeni görünüm durumunu da tutar. Klasik MVC ile bire bir eşleme bekleme. $n$ satır aynı note alanını okuyorsa bir düzenleme hepsine yansıyabilir.</p></div>
+  <div class="quiz" id="mvc-q2">
+    <p class="quiz__q">Save olayını yorumlamak hangi role yakındır?</p>
+    <button class="quiz__opt" data-correct>Denetleyici<span class="why">Girdiyi işleme dönüştürür.</span></button>
+    <button class="quiz__opt">Görünüm<span class="why">Düğmeyi çizmek ve olayı yorumlamak ayrı görevlerdir.</span></button>
+  </div>
+</section>
+</article>

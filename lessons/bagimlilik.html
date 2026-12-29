@@ -1,0 +1,33 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/27nov23.pdf">Ödev · 27nov23.pdf</a>
+  <h1>Servisi bileşene kim verir?</h1>
+  <p class="lead">Rezervasyon listesini ağ bağlantısı olmadan sınamak için hangi nesneyi değiştirmek yeterli?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="bagimlilik-1" data-min="3">
+  <h2>Kurucuyu oku</h2>
+  <div class="box box--intuition"><p>ReservationsComponent kurucusu bir ReservationService ister. Bağımlılık enjeksiyonu (dependency injection), bileşenin kullanacağı nesneyi dışarıdan almasıdır.</p></div>
+</section>
+<section class="lsec" id="bagimlilik-2" data-min="3">
+  <h2>Anahtarı çöz</h2>
+  <div class="box box--rule"><p>Angular, sınıfı bir anahtar (token) olarak kullanabilir. Sağlayıcı (provider) bu anahtarın hangi nesneye çözüleceğini belirtir. Enjektör (injector) kaydı arar ve örneği verir.</p></div>
+  <div class="quiz" id="bagimlilik-q1">
+    <p class="quiz__q">Kurucuda servis almak HTTP çağrısını tek başına başlatır mı?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Örnekte sorgu ngOnInit içinde çağrılır.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Nesneyi almak ile metodunu çağırmak ayrı işlemlerdir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="bagimlilik-3" data-min="3">
+  <h2>Kontrollü veri döndür</h2>
+  <div class="box box--example"><p>Testte ReservationService için getLastReservations çağrısında Promise.resolve([]) döndüren bir nesne sağla. Bekleme tamamlandığında liste uzunluğu $0$ olmalı. Ardından tek kayıtla satır oluşumunu sına.</p></div>
+</section>
+<section class="lsec" id="bagimlilik-4" data-min="3">
+  <h2>Ömrü belirle</h2>
+  <div class="box box--trap"><p>Kök sağlayıcı aynı uygulamada paylaşılabilir. Bileşen düzeyinde aynı anahtar için yeni bir sağlayıcı tanımlarsan alt ağaç daha yakındaki kaydı kullanabilir.</p></div>
+  <div class="quiz" id="bagimlilik-q2">
+    <p class="quiz__q">Boş liste testinde sahte servis ne döndürmeli?</p>
+    <button class="quiz__opt">[]<span class="why">Düz dizinin then metodu yoktur.</span></button>
+    <button class="quiz__opt" data-correct>Promise.resolve([])<span class="why">then çağrısı yapılabilir.</span></button>
+  </div>
+</section>
+</article>

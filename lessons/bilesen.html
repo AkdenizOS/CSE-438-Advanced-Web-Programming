@@ -1,0 +1,48 @@
+<header class="lesson-head">
+  <span class="chip chip--final">Final</span> · <a href="../assignments/29nov23.pdf">Ödev · 29nov23.pdf</a>
+  <h1>Angular bileşeninde not durumu</h1>
+  <p class="lead">Not düğmesine art arda iki kez basarsan simge hangi duruma döner?</p>
+</header>
+<article class="lesson">
+<section class="lsec" id="bilesen-1" data-min="3">
+  <h2>Başlangıcı belirle</h2>
+  <div class="box box--intuition"><p>NoteComponent içinde isNoted başlangıçta false değerindedir. Bileşen (component) kendi durumunu tutar. Şablon (template) bu değeri okuyarak düğmenin görünümünü seçer.</p></div>
+</section>
+<section class="lsec" id="bilesen-2" data-min="3">
+  <h2>Olayı bağla</h2>
+  <div class="box box--rule"><p>Olay bağlama (event binding) ifadesi (click)="addNote()" her tıklamada metodu çağırır. Metot mantıksal değili alır. $k$ tıklama sonunda durum ancak $k$ tekse açıktır.</p></div>
+  <div class="quiz" id="bilesen-q1">
+    <p class="quiz__q">Başlangıç false ise üç tıklama sonunda değer nedir?</p>
+    <button class="quiz__opt">false<span class="why">Çift sayıda tersleme başlangıca döndürür.</span></button>
+    <button class="quiz__opt" data-correct>true<span class="why">Üç tersleme tek terslemeye denktir.</span></button>
+  </div>
+</section>
+<section class="lsec" id="bilesen-3" data-min="3">
+  <h2>Sınıfı izle</h2>
+  <div class="box box--example"><p>ngClass, isNoted doğruyken düğmeye btn-success, simgeye fa-bounce ekler. İki sınıf aynı durumdan türediği için ayrı bayrak tutmak gerekmez.</p></div>
+  <div id="bilesen-steps" style="color:var(--fg)"></div>
+</section>
+<section class="lsec" id="bilesen-4" data-min="3">
+  <h2>Satırları ayır</h2>
+  <div class="box box--trap"><p>Her satıra ayrı app-note örneği koyarsan her birinin kendi bayrağı olur. Bileşen yok edilip oluşturulduğunda alan yeniden başlar. Kalıcı not için ayrıca saklama gerekir.</p></div>
+  <div class="quiz" id="bilesen-q2">
+    <p class="quiz__q">ngClass tek başına notu sunucuya yazar mı?</p>
+    <button class="quiz__opt" data-correct>Hayır<span class="why">Yalnızca CSS sınıflarını yönetir.</span></button>
+    <button class="quiz__opt">Evet<span class="why">Sınıf eklemek istek göndermez.</span></button>
+  </div>
+</section>
+</article>
+<script>
+(() => {
+  let isNoted = false;
+  const frames = Array.from({ length: 5 }, (_, clicks) => {
+    if (clicks) isNoted = !isNoted;
+    return { caption: clicks + " tıklama · isNoted = " + isNoted,
+      text: isNoted ? "✓ btn-success · fa-bounce" : "○ Ek sınıf yok" };
+  });
+  Lab.stepper(document.getElementById("bilesen-steps"), {
+    title: "Tıklama sayısı ve sınıflar", frames,
+    render(frame, index, stage) { stage.textContent = frame.text; }
+  });
+})();
+</script>

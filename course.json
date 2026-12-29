@@ -1,0 +1,102 @@
+{
+ "version": 2,
+ "code": "CSE 438",
+ "slug": "cse-438",
+ "repo": "CSE-438-Advanced-Web-Programming",
+ "title": "Advanced Web Programming",
+ "program": "cse",
+ "year": 4,
+ "lead": "Rezervasyon ve müşteri kaydı örnekleriyle Angular, katmanlı mimari ve asenkron işlemleri çalış.",
+ "start": {
+  "title": "İlk dersten başla",
+  "page": "?konu=katmanlar"
+ },
+ "questions": "exams/questions.json",
+ "parts": [
+  {
+   "title": "Final konuları",
+   "exam": "final",
+   "items": [
+    {
+     "kind": "lesson",
+     "title": "Müşteri kaydında katmanlar",
+     "slug": "katmanlar",
+     "file": "lessons/katmanlar.html",
+     "min": 12,
+     "desc": "Bir form gönderildiğinde e-posta biçimini kim kontrol eder, aynı müşterinin iki kez yazılmasını kim önler?"
+    },
+    {
+     "kind": "lesson",
+     "title": "Rezervasyon ekranını MVC ile okumak",
+     "slug": "mvc",
+     "file": "lessons/mvc.html",
+     "min": 12,
+     "desc": "Listeye bir satır geldiğinde adı kim saklar, kim gösterir, Save tıklamasını kim işler?"
+    },
+    {
+     "kind": "lesson",
+     "title": "Servisi bileşene kim verir?",
+     "slug": "bagimlilik",
+     "file": "lessons/bagimlilik.html",
+     "min": 12,
+     "desc": "Rezervasyon listesini ağ bağlantısı olmadan sınamak için hangi nesneyi değiştirmek yeterli?"
+    },
+    {
+     "kind": "lesson",
+     "title": "Angular bileşeninde not durumu",
+     "slug": "bilesen",
+     "file": "lessons/bilesen.html",
+     "min": 12,
+     "desc": "Not düğmesine art arda iki kez basarsan simge hangi duruma döner?"
+    },
+    {
+     "kind": "lesson",
+     "title": "Müşteri formunda doğrulama",
+     "slug": "form",
+     "file": "lessons/form.html",
+     "min": 12,
+     "desc": "E-posta alanı dolu olduğu hâlde form neden gönderilmeyebilir?"
+    },
+    {
+     "kind": "lesson",
+     "title": "Kayıt öncesi sorguda async ve await",
+     "slug": "async-await",
+     "file": "lessons/async-await.html",
+     "min": 12,
+     "desc": "Müşteri sorgusu başarısız olursa kod neden yine de kayıt açmayı deneyebilir?"
+    }
+   ]
+  },
+  {
+   "title": "Final tekrarı",
+   "items": [
+    {
+     "kind": "questions",
+     "title": "Konu alıştırmaları",
+     "hash": "alistirma",
+     "count": 12
+    }
+   ]
+  }
+ ],
+ "resources": [
+  {
+   "title": "Final konuları",
+   "file": "resources/notes/final-konulari.txt"
+  }
+ ],
+ "assignments": [
+  {
+   "title": "Rezervasyon listesi",
+   "file": "assignments/27nov23.pdf"
+  },
+  {
+   "title": "Not bileşeni",
+   "file": "assignments/29nov23.pdf"
+  },
+  {
+   "title": "Müşteri formu ve servisi",
+   "file": "assignments/20dec23.pdf"
+  }
+ ]
+}
